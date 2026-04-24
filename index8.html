@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Kerja SDN Kebonagung 1 Sukonono</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        forest: '#1a5632',
+        forestDark: '#0f3d22',
+        gold: '#d4a017',
+        goldLight: '#f0d060',
+        cream: '#fefdf5',
+        bark: '#3e2c1c'
+      }
+    }
+  }
+}
+</script>
+  <style>
+html, body { height: 100%; margin: 0; }
+body { font-family: 'Source Sans 3', sans-serif; }
+.font-display { font-family: 'Playfair Display', serif; }
+.month-card { animation: fadeUp 0.5s ease both; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+.month-card:nth-child(1){animation-delay:.05s}.month-card:nth-child(2){animation-delay:.1s}.month-card:nth-child(3){animation-delay:.15s}.month-card:nth-child(4){animation-delay:.2s}.month-card:nth-child(5){animation-delay:.25s}.month-card:nth-child(6){animation-delay:.3s}.month-card:nth-child(7){animation-delay:.35s}.month-card:nth-child(8){animation-delay:.4s}.month-card:nth-child(9){animation-delay:.45s}.month-card:nth-child(10){animation-delay:.5s}.month-card:nth-child(11){animation-delay:.55s}.month-card:nth-child(12){animation-delay:.6s}
+.item-row:hover { background: rgba(26,86,50,0.06); }
+::-webkit-scrollbar { width:8px; }
+::-webkit-scrollbar-thumb { background:#1a5632; border-radius:4px; }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-cream">
+  <div id="app" class="h-full w-full overflow-auto">
+   <!-- Top Nav -->
+   <nav class="sticky top-0 z-50 bg-forest shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+     <a href="index.html" id="nav-home" class="flex items-center gap-2 text-goldLight hover:text-white transition font-semibold text-sm"> <i data-lucide="home" style="width:18px;height:18px;"></i> <span>Kembali ke Beranda</span> </a> <span class="text-white/60 text-xs hidden sm:block" id="nav-year">TA 2025/2026</span>
+    </div>
+   </nav><!-- Hero Header -->
+   <header class="bg-gradient-to-br from-forestDark via-forest to-forestDark text-white py-10 px-4 text-center relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10" style="background-image:repeating-linear-gradient(45deg,transparent,transparent 30px,rgba(212,160,23,.3) 30px,rgba(212,160,23,.3) 32px);"></div>
+    <div class="relative z-10 max-w-3xl mx-auto">
+     <div class="inline-flex items-center gap-2 bg-gold/20 border border-gold/40 rounded-full px-4 py-1 mb-4">
+      <i data-lucide="graduation-cap" style="width:16px;height:16px;color:#f0d060;"></i> <span class="text-goldLight text-xs font-semibold tracking-wider uppercase">Program Kerja Tahunan</span>
+     </div>
+     <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-900 leading-tight" id="hero-title">SDN Kebonagung 1<br>
+       Sukonono</h1>
+     <p class="mt-4 text-goldLight text-2xl font-semibold" id="hero-year">Tahun Ajaran 2025 / 2026</p>
+     <div class="mt-6 flex flex-wrap justify-center gap-3 text-xs">
+      <span class="bg-gold/20 border border-gold/30 rounded-full px-3 py-1 text-goldLight flex items-center gap-1"><i data-lucide="calendar" style="width:13px;height:13px;"></i> 12 Bulan</span> <span class="bg-gold/20 border border-gold/30 rounded-full px-3 py-1 text-goldLight flex items-center gap-1"><i data-lucide="clipboard-list" style="width:13px;height:13px;"></i> <span id="total-items">0</span> Kegiatan</span>
+     </div>
+    </div>
+   </header><!-- Semester Toggle -->
+   <div class="sticky top-[52px] z-40 bg-cream/95 backdrop-blur border-b border-forest/10">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center gap-2 overflow-x-auto">
+     <button onclick="filterSemester('all')" id="btn-all" class="sem-btn active-sem px-4 py-1.5 rounded-full text-sm font-semibold transition whitespace-nowrap">Semua</button> <button onclick="filterSemester(1)" id="btn-s1" class="sem-btn px-4 py-1.5 rounded-full text-sm font-semibold transition whitespace-nowrap">Semester 1 (Jul–Des)</button> <button onclick="filterSemester(2)" id="btn-s2" class="sem-btn px-4 py-1.5 rounded-full text-sm font-semibold transition whitespace-nowrap">Semester 2 (Jan–Jun)</button>
+    </div>
+   </div><!-- Month Cards Container -->
+   <main class="max-w-5xl mx-auto px-4 py-8" id="months-container"></main><!-- Footer -->
+   <footer class="bg-forestDark text-white/50 text-center text-xs py-6 px-4">
+    <p>© 2025 SDN Kebonagung 1 Sukonono — Program Kerja Tahunan</p>
+   </footer>
+  </div>
+  <script>
+// Data program kerja
+const programData = [
+  {
+    month: 'Juli', year: 2025, semester: 1, icon: 'flag',
+    items: [
+      { text: '14-19 Juli : MPLS dan Persiapan Kelas Awal', pic: 'Bu Lilik', type: 'kegiatan' },
+      { text: '23 Juli : Deklarasi Anti Bullying (Cap Telapak Tangan Seluruh SDN Kebonagung 1)', pic: 'Pak Mamad, Bu Hena', type: 'kegiatan' },
+      { text: '25-26 Juli : Pesta Siaga + LT 1', pic: 'Pak Mamad, Bu Hena', type: 'kegiatan' }
+    ]
+  },
+  {
+    month: 'Agustus', year: 2025, semester: 1, icon: 'award',
+    items: [
+      { text: '14 Agustus : Upacara Pramuka, Lomba Pramuka', pic: 'Pak Arifin, Bu Ulil, Bu Diana', type: 'kegiatan' },
+      { text: '15 Agustus : Lomba HUT', pic: 'Pak Arifin, Bu Ulil, Bu Diana', type: 'kegiatan' },
+      { text: '16 Agustus : Pawai Agustusan dan Pembagian Hadiah', pic: 'Pak Arifin, Bu Ulil, Bu Diana', type: 'kegiatan' },
+      { text: '17 Agustus : Libur HUT RI-80', pic: '', type: 'libur' }
+    ]
+  },
+  {
+    month: 'September', year: 2025, semester: 1, icon: 'book-open',
+    items: [
+      { text: '5 Sept : Libur Maulud Nabi Muhammad', pic: '', type: 'libur' },
+      { text: '6 Sept : Peringatan Maulid Nabi Muhammad', pic: 'Bu Wilda', type: 'kegiatan' },
+      { text: '8-13 Sept : STS 1', pic: '', type: 'akademik' },
+      { text: '9 Sept : Hari Olahraga Nasional', pic: 'Pak Yogi', type: 'kegiatan' },
+      { text: '15-16 Sept : Kunjungan Perpusda', pic: 'Bu Ratna', type: 'kegiatan' },
+      { text: '22-25 Sept : ANBK Tahap I dan II', pic: '', type: 'akademik' }
+    ]
+  },
+  {
+    month: 'Oktober', year: 2025, semester: 1, icon: 'shield',
+    items: [
+      { text: '1 Okt : Hari Kesaktian Pancasila', pic: 'Bu Devi, Bu Diana', type: 'kegiatan' },
+      { text: '2 Okt : Hari Batik Nasional', pic: 'Bu Devi, Bu Diana', type: 'kegiatan' },
+      { text: '6-11 Okt : STS 2025', pic: '', type: 'akademik' },
+      { text: '28 Okt : Peringatan Sumpah Pemuda (Teatrikal)', pic: 'Pak Handoyo', type: 'kegiatan' }
+    ]
+  },
+  {
+    month: 'November', year: 2025, semester: 1, icon: 'heart',
+    items: [
+      { text: '10 Nov : Hari Pahlawan (Upacara, Lomba Sepeda Hias / Kunjungan Makam Pahlawan Desa Kebonagung)', pic: 'Bu Eny, Bu Lilik', type: 'kegiatan' },
+      { text: '25 Nov : Hari Guru (Guest Teacher Walimurid)', pic: 'Pak Kirom', type: 'kegiatan' }
+    ]
+  },
+  {
+    month: 'Desember', year: 2025, semester: 1, icon: 'gift',
+    items: [
+      { text: '1-6 Des : SAS 1', pic: '', type: 'akademik' },
+      { text: '8-13 Des : SAS 1 (lanjutan)', pic: '', type: 'akademik' },
+      { text: '18 Des : Rapotan + Hari Ibu (Membuat Surat Ibu)', pic: 'Bu Iin', type: 'kegiatan' },
+      { text: '22 Des : Siaga Garuda', pic: '', type: 'kegiatan' },
+      { text: '22-31 Des : Libur Semester 1', pic: '', type: 'libur' },
+      { text: '25 Des : Libur Hari Raya Natal', pic: '', type: 'libur' },
+      { text: '26 Des : Cuti Bersama', pic: '', type: 'libur' }
+    ]
+  },
+  {
+    month: 'Januari', year: 2026, semester: 2, icon: 'star',
+    items: [
+      { text: '1-3 Jan : Libur Semester 1', pic: '', type: 'libur' },
+      { text: '15 Jan : Peringatan Isra\' Mi\'raj', pic: 'Pak Mamad', type: 'kegiatan' },
+      { text: '16 Jan : Libur Isra\' Mi\'raj', pic: '', type: 'libur' },
+      { text: '31 Jan : Peringatan Harjasda (Idol, Got Tallent)', pic: 'Bu Ika, Bu Ratna', type: 'kegiatan' }
+    ]
+  },
+  {
+    month: 'Februari', year: 2026, semester: 2, icon: 'moon',
+    items: [
+      { text: '17 Feb : Libur Tahun Baru Imlek', pic: '', type: 'libur' },
+      { text: '18-21 Feb : Libur Permulaan Puasa', pic: '', type: 'libur' },
+      { text: '23-24 Feb : Libur Permulaan Puasa', pic: '', type: 'libur' }
+    ]
+  },
+  {
+    month: 'Maret', year: 2026, semester: 2, icon: 'pen-tool',
+    items: [
+      { text: '2-7 Mar : Perkiraan Tes Kemampuan Akademik Kelas 6', pic: 'Guru Kelas 6', type: 'akademik' },
+      { text: '2-7 Mar : KTS 2', pic: 'Guru Kelas', type: 'akademik' },
+      { text: '11-14 Mar : Pesantren Ramadhan', pic: 'Bu Wilda', type: 'kegiatan' },
+      { text: '23-24 Mar : Cuti Bersama', pic: '', type: 'libur' },
+      { text: '25-28 Mar : Libur Hari Raya', pic: '', type: 'libur' }
+    ]
+  },
+  {
+    month: 'April', year: 2026, semester: 2, icon: 'flower-2',
+    items: [
+      { text: '3 April : Libur Wafat Isa Al-Masih', pic: '', type: 'libur' },
+      { text: 'April : SAS Kelas 6', pic: 'Guru Kelas 6', type: 'akademik' },
+      { text: '21 April : Hari Kartini (Fashion Show)', pic: 'Bu Eka, Bu Devi, Bu Richa', type: 'kegiatan' },
+      { text: '22 April : Hari Bumi (1000 Pohon Cabai)', pic: 'Bu Eka, Bu Devi, Bu Richa', type: 'kegiatan' }
+    ]
+  },
+  {
+    month: 'Mei', year: 2026, semester: 2, icon: 'flame',
+    items: [
+      { text: '1 Mei : Libur Hari Buruh', pic: '', type: 'libur' },
+      { text: '2 Mei : Hardiknas', pic: 'Guru Kelas', type: 'kegiatan' },
+      { text: '14 Mei : Libur Kenaikan Isa Al-Masih', pic: '', type: 'libur' },
+      { text: '20 Mei : Hari Kebangkitan Nasional', pic: 'Bu Iin', type: 'kegiatan' }
+    ]
+  },
+  {
+    month: 'Juni', year: 2026, semester: 2, icon: 'sun',
+    items: [
+      { text: '1 Juni : Libur Hari Lahir Pancasila', pic: '', type: 'libur' },
+      { text: '2-6 Juni : SAS 2', pic: '', type: 'akademik' },
+      { text: '8-13 Juni : SAS 2 (lanjutan)', pic: '', type: 'akademik' },
+      { text: '15 Juni : Perayaan Tahun Baru Islam', pic: 'Bu Wilda, Bu Lilik', type: 'kegiatan' },
+      { text: '16 Juni : Libur Tahun Baru Hijriyah 1448', pic: '', type: 'libur' },
+      { text: '18 Juni : Penerimaan Rapot Kenaikan Kelas', pic: 'Bu Wilda, Bu Lilik', type: 'kegiatan' },
+      { text: '22-30 Juni : Libur Semester 2', pic: '', type: 'libur' }
+    ]
+  }
+];
+
+let currentFilter = 'all';
+let totalItems = 0;
+
+const typeConfig = {
+  kegiatan: { label: 'Kegiatan', color: 'bg-forest text-white', dot: 'bg-forest' },
+  libur: { label: 'Libur', color: 'bg-red-100 text-red-700', dot: 'bg-red-500' },
+  akademik: { label: 'Akademik', color: 'bg-gold/20 text-bark', dot: 'bg-gold' }
+};
+
+function renderMonths() {
+  const container = document.getElementById('months-container');
+  container.innerHTML = '';
+  let count = 0;
+  const filtered = currentFilter === 'all' ? programData : programData.filter(m => m.semester === currentFilter);
+
+  filtered.forEach((m, idx) => {
+    count += m.items.length;
+    const card = document.createElement('div');
+    card.className = 'month-card mb-6';
+    card.style.animationDelay = `${idx * 0.05}s`;
+
+    const itemsHtml = m.items.map(item => {
+      const tc = typeConfig[item.type] || typeConfig.kegiatan;
+      return `
+        <div class="item-row flex items-start gap-3 px-4 py-3 rounded-lg transition">
+          <span class="mt-1.5 w-3 h-3 rounded-full ${tc.dot} flex-shrink-0"></span>
+          <div class="flex-1 min-w-0">
+            <p class="text-base text-bark leading-relaxed font-medium">${item.text}</p>
+            <div class="flex flex-wrap items-center gap-2 mt-2">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${tc.color}">${tc.label}</span>
+              ${item.pic ? `<span class="text-sm text-forest/70 flex items-center gap-1"><i data-lucide="user" style="width:13px;height:13px;"></i>${item.pic}</span>` : ''}
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="bg-white rounded-2xl shadow-md border border-forest/10 overflow-hidden hover:shadow-lg transition-shadow">
+        <div class="bg-gradient-to-r from-forest to-forestDark px-5 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-gold/20 flex items-center justify-center">
+              <i data-lucide="${m.icon}" style="width:24px;height:24px;color:#f0d060;"></i>
+            </div>
+            <div>
+              <h2 class="font-display text-white text-2xl font-bold">${m.month}</h2>
+              <span class="text-goldLight/70 text-sm">${m.year} — Semester ${m.semester}</span>
+            </div>
+          </div>
+          <span class="bg-gold/20 text-goldLight text-sm font-semibold px-3 py-1 rounded-full">${m.items.length} item</span>
+        </div>
+        <div class="p-4 space-y-2">${itemsHtml}</div>
+      </div>`;
+    container.appendChild(card);
+  });
+
+  totalItems = programData.reduce((s, m) => s + m.items.length, 0);
+  document.getElementById('total-items').textContent = totalItems;
+  lucide.createIcons();
+}
+
+function filterSemester(s) {
+  currentFilter = s;
+  document.querySelectorAll('.sem-btn').forEach(b => {
+    b.classList.remove('active-sem', 'bg-forest', 'text-white');
+    b.classList.add('bg-forest/10', 'text-forest');
+  });
+  const activeBtn = s === 'all' ? document.getElementById('btn-all') : s === 1 ? document.getElementById('btn-s1') : document.getElementById('btn-s2');
+  activeBtn.classList.add('active-sem', 'bg-forest', 'text-white');
+  activeBtn.classList.remove('bg-forest/10', 'text-forest');
+  renderMonths();
+}
+
+// Init semester buttons styling
+document.querySelectorAll('.sem-btn').forEach(b => {
+  if (!b.classList.contains('active-sem')) {
+    b.classList.add('bg-forest/10', 'text-forest');
+  } else {
+    b.classList.add('bg-forest', 'text-white');
+  }
+});
+
+renderMonths();
+
+// Element SDK
+const defaultConfig = {
+  school_name: 'SDN Kebonagung 1 Sukonono',
+  year_label: '2025/2026',
+  background_color: '#fefdf5',
+  surface_color: '#ffffff',
+  text_color: '#3e2c1c',
+  primary_color: '#1a5632',
+  accent_color: '#d4a017',
+  font_family: 'Playfair Display',
+  font_size: 16
+};
+
+function applyConfig(config) {
+  const c = { ...defaultConfig, ...config };
+  document.getElementById('hero-title').innerHTML = c.school_name.replace('Sukonono', '<br>Sukonono');
+  document.getElementById('hero-year').textContent = 'Tahun Ajaran ' + c.year_label;
+  document.getElementById('nav-year').textContent = 'TA ' + c.year_label;
+
+  document.body.style.backgroundColor = c.background_color;
+  document.querySelectorAll('.bg-white').forEach(el => el.style.backgroundColor = c.surface_color);
+  document.body.style.color = c.text_color;
+
+  const headings = document.querySelectorAll('.font-display');
+  const ff = c.font_family + ', serif';
+  headings.forEach(h => h.style.fontFamily = ff);
+
+  const base = c.font_size;
+  document.getElementById('hero-title').style.fontSize = `${base * 2.5}px`;
+  document.getElementById('hero-year').style.fontSize = `${base * 1.1}px`;
+}
+
+if (window.elementSdk) {
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => applyConfig(config),
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.background_color || defaultConfig.background_color, set: v => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => config.surface_color || defaultConfig.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => config.text_color || defaultConfig.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => config.primary_color || defaultConfig.primary_color, set: v => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+        { get: () => config.accent_color || defaultConfig.accent_color, set: v => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } }
+      ],
+      borderables: [],
+      fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+      fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ['school_name', config.school_name || defaultConfig.school_name],
+      ['year_label', config.year_label || defaultConfig.year_label]
+    ])
+  });
+}
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f0adbe9f074b2df',t:'MTc3NjkyNjI0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

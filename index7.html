@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ekstrakurikuler SDN Kebonagung 1</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;family=Fredoka+One&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            nunito: ['Nunito', 'sans-serif'],
+            fredoka: ['Fredoka One', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .nav-active { background: rgba(255,255,255,0.2); border-radius: 9999px; }
+    .card-hover { transition: transform 0.3s, box-shadow 0.3s; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+    .gallery-img { transition: transform 0.3s; cursor: pointer; }
+    .gallery-img:hover { transform: scale(1.05); }
+    .fade-in { animation: fadeIn 0.6s ease forwards; opacity: 0; }
+    @keyframes fadeIn { to { opacity: 1; } }
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+    .stagger-6 { animation-delay: 0.6s; }
+    .hero-bg {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d6a4f 50%, #40916c 100%);
+    }
+    .section-green { background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%); }
+    .section-blue { background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); }
+    .section-amber { background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%); }
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999; align-items: center; justify-content: center; }
+    .lightbox.active { display: flex; }
+    .pulse-dot { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .scroll-smooth { scroll-behavior: smooth; }
+    .trophy-shine { animation: shine 3s infinite; }
+    @keyframes shine { 0%, 100% { filter: drop-shadow(0 0 6px rgba(251,191,36,0.4)); } 50% { filter: drop-shadow(0 0 16px rgba(251,191,36,0.8)); } }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-nunito">
+  <div id="app-wrapper" class="w-full h-full overflow-auto scroll-smooth"><!-- Navbar -->
+   <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300" style="background: transparent;">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md"><span class="text-lg"><img src="arskasa.png" alt="" srcset=""></span>
+      </div><span id="nav-title" class="font-fredoka text-white text-lg hidden sm:block">SDN Kebonagung 1</span>
+     </div>
+     <div class="hidden md:flex items-center gap-1"><a href="index.html" class="nav-link px-4 py-2 text-white text-sm font-semibold rounded-full hover:bg-white/20 transition">Beranda</a> <a href="#wajib" class="nav-link px-4 py-2 text-white text-sm font-semibold rounded-full hover:bg-white/20 transition">Ekstra Wajib</a> <a href="#pilihan" class="nav-link px-4 py-2 text-white text-sm font-semibold rounded-full hover:bg-white/20 transition">Ekstra Pilihan</a> <a href="#prestasi" class="nav-link px-4 py-2 text-white text-sm font-semibold rounded-full hover:bg-white/20 transition">Prestasi</a>
+     </div><button id="mobile-menu-btn" class="md:hidden text-white p-2"> <i data-lucide="menu" class="w-6 h-6"></i> </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4">
+     <div class="bg-white/10 backdrop-blur rounded-2xl p-3 flex flex-col gap-1"><a href="#beranda" class="mob-link px-4 py-2 text-white text-sm font-semibold rounded-xl hover:bg-white/20 transition">Beranda</a> <a href="#wajib" class="mob-link px-4 py-2 text-white text-sm font-semibold rounded-xl hover:bg-white/20 transition">Ekstra Wajib</a> <a href="#pilihan" class="mob-link px-4 py-2 text-white text-sm font-semibold rounded-xl hover:bg-white/20 transition">Ekstra Pilihan</a> <a href="#prestasi" class="mob-link px-4 py-2 text-white text-sm font-semibold rounded-xl hover:bg-white/20 transition">Prestasi</a>
+     </div>
+    </div>
+   </nav><!-- Hero -->
+   <section id="beranda" class="hero-bg relative overflow-hidden min-h-[500px] flex items-center">
+    <div class="absolute inset-0 opacity-10">
+     <svg width="100%" height="100%">
+      <defs>
+       <pattern id="dots" x="0" y="0" width="40" height="40" patternunits="userSpaceOnUse">
+        <circle cx="20" cy="20" r="2" fill="white" />
+       </pattern>
+      </defs><rect width="100%" height="100%" fill="url(#dots)" />
+     </svg>
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-6 py-32 text-center w-full">
+     <div class="fade-in stagger-1">
+      <div class="inline-flex items-center gap-2 bg-white/15 rounded-full px-5 py-2 mb-6"><span class="w-2 h-2 bg-emerald-400 rounded-full pulse-dot"></span> <span class="text-emerald-200 text-sm font-semibold">Tahun Ajaran 2024/2025</span>
+      </div>
+     </div>
+     <h1 id="hero-title" class="font-fredoka text-white text-4xl sm:text-5xl md:text-6xl mb-4 fade-in stagger-2">SDN Kebonagung 1</h1>
+     <p id="hero-subtitle" class="text-emerald-100 text-xl sm:text-2xl font-semibold mb-8 fade-in stagger-3">Program Ekstrakurikuler</p>
+     <div class="flex flex-wrap justify-center gap-4 fade-in stagger-4">
+      <div class="bg-white/10 backdrop-blur rounded-2xl px-6 py-4 text-center">
+       <div class="text-3xl font-bold text-white">
+        7
+       </div>
+       <div class="text-emerald-200 text-sm">
+        Kegiatan Ekstra
+       </div>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-2xl px-6 py-4 text-center">
+       <div class="text-3xl font-bold text-white">
+        6
+       </div>
+       <div class="text-emerald-200 text-sm">
+        Kelas Aktif
+       </div>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-2xl px-6 py-4 text-center">
+       <div class="text-3xl font-bold text-white">
+        🏆
+       </div>
+       <div class="text-emerald-200 text-sm">
+        Berprestasi
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="absolute bottom-0 left-0 w-full">
+     <svg viewbox="0 0 1440 100" fill="none">
+      <path d="M0 40C360 80 720 0 1440 60V100H0Z" fill="#f0fdf4" />
+     </svg>
+    </div>
+   </section><!-- Ekstra Wajib: Pramuka -->
+   <section id="wajib" class="section-green py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block bg-emerald-600 text-white text-xs font-bold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wider">Ekstra Wajib</span>
+      <h2 class="font-fredoka text-3xl sm:text-4xl text-gray-800 mb-2">⚜️ Pramuka</h2>
+      <p class="text-gray-500 max-w-lg mx-auto">Setiap Hari Sabtu — membentuk karakter, kedisiplinan, dan jiwa kepemimpinan siswa</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8 mb-12"><!-- Siaga -->
+      <div class="bg-white rounded-3xl p-8 shadow-lg card-hover border-2 border-amber-200">
+       <div class="flex items-center gap-4 mb-5">
+        <div class="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center text-2xl">
+         <img src="WhatsApp Image 2026-04-24 at 08.33.54.jpeg" alt="" srcset="">
+        </div>
+        <div>
+         <h3 class="font-bold text-xl text-gray-800">Pramuka Siaga</h3><span class="text-amber-600 text-sm font-semibold">Kelas 1 - 3</span>
+        </div>
+       </div>
+       <div class="flex items-center gap-3 bg-amber-50 rounded-xl px-4 py-3 mb-5"><i data-lucide="clock" class="w-5 h-5 text-amber-600"></i> <span class="text-gray-700 font-semibold">Sabtu, 08.00 - 09.30 WIB</span>
+       </div>
+       <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-gradient-to-br from-amber-100 to-amber-50 h-28 flex items-center justify-center text-4xl">
+         <img src="wes.jpg" width="200" height="200">
+        </div>
+        <div class="rounded-2xl bg-gradient-to-br from-amber-100 to-amber-50 h-28 flex items-center justify-center text-4xl">
+         <img src="wess.jpg" width="200" height="200">
+        </div>
+        <div class="rounded-2xl bg-gradient-to-br from-amber-100 to-amber-50 h-28 flex items-center justify-center text-4xl">
+         <img src="wesss.jpg" width="200" height="200">
+        </div>
+        <div class="rounded-2xl bg-gradient-to-br from-amber-100 to-amber-50 h-28 flex items-center justify-center text-4xl">
+         <img src="wessss.jpg" width="200" height="200">
+        </div>
+       </div>
+      </div><!-- Penggalang -->
+      <div class="bg-white rounded-3xl p-8 shadow-lg card-hover border-2 border-emerald-200">
+       <div class="flex items-center gap-4 mb-5">
+        <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center text-2xl">
+         <img src="WhatsApp Image 2026-04-24 at 08.33.54.jpeg" alt="" srcset="">
+        </div>
+        <div>
+         <h3 class="font-bold text-xl text-gray-800">Pramuka Penggalang</h3><span class="text-emerald-600 text-sm font-semibold">Kelas 4 - 6</span>
+        </div>
+       </div>
+       <div class="flex items-center gap-3 bg-emerald-50 rounded-xl px-4 py-3 mb-5"><i data-lucide="clock" class="w-5 h-5 text-emerald-600"></i> <span class="text-gray-700 font-semibold">Sabtu, 09.30 - 11.00 WIB</span>
+       </div>
+       <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-100 to-emerald-50 h-28 flex items-center justify-center text-4xl">
+         <img src="peng.jpg" width="200" height="200">
+        </div>
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-100 to-emerald-50 h-28 flex items-center justify-center text-4xl">
+         <img src="pengg.jpg" width="200" height="200">
+        </div>
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-100 to-emerald-50 h-28 flex items-center justify-center text-4xl">
+         <img src="penggg.jpg" width="200" height="200">
+        </div>
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-100 to-emerald-50 h-28 flex items-center justify-center text-4xl">
+         <img src="pengggg.jpg" width="200" height="200">
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Ekstra Pilihan -->
+   <section id="pilihan" class="section-blue py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block bg-blue-600 text-white text-xs font-bold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wider">Ekstra Pilihan</span>
+      <h2 class="font-fredoka text-3xl sm:text-4xl text-gray-800 mb-2">Kembangkan Bakatmu! 🌟</h2>
+      <p class="text-gray-500">Pilih kegiatan sesuai minat dan bakat</p>
+     </div><!-- Tab Kelas -->
+     <div class="flex justify-center gap-3 mb-10"><button onclick="showTab('kelas123')" id="tab-kelas123" class="tab-btn px-6 py-3 rounded-full font-bold text-sm transition-all bg-blue-600 text-white shadow-lg">Kelas 1, 2, 3</button> <button onclick="showTab('kelas456')" id="tab-kelas456" class="tab-btn px-6 py-3 rounded-full font-bold text-sm transition-all bg-white text-gray-600 hover:bg-blue-50">Kelas 4, 5, 6</button>
+     </div><!-- Kelas 1-3 -->
+     <div id="panel-kelas123" class="grid sm:grid-cols-2 gap-8">
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-48 bg-gradient-to-br from-pink-200 via-pink-100 to-rose-100 flex items-center justify-center relative"><span class="text-7xl">🎨</span>
+        <div class="absolute top-4 right-4 bg-white/80 rounded-full px-3 py-1 text-xs font-bold text-pink-600">
+         Seni Rupa
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-bold text-xl text-gray-800 mb-2">Menggambar</h3>
+        <p class="text-gray-500 text-sm mb-4">Mengasah kreativitas melalui seni menggambar dan mewarnai</p>
+        <div class="flex gap-2 flex-wrap"><span class="bg-pink-50 text-pink-600 text-xs font-semibold px-3 py-1 rounded-full">Kelas 1-3</span> <span class="bg-pink-50 text-pink-600 text-xs font-semibold px-3 py-1 rounded-full">Kreatif</span>
+        </div><button onclick="openGallery('menggambar-123')" class="mt-4 w-full bg-pink-50 hover:bg-pink-100 text-pink-600 font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2"> <i data-lucide="image" class="w-4 h-4"></i> Lihat Galeri </button>
+       </div>
+      </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-48 bg-gradient-to-br from-purple-200 via-purple-100 to-violet-100 flex items-center justify-center relative"><span class="text-7xl">💃</span>
+        <div class="absolute top-4 right-4 bg-white/80 rounded-full px-3 py-1 text-xs font-bold text-purple-600">
+         Seni Tari
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-bold text-xl text-gray-800 mb-2">Menari</h3>
+        <p class="text-gray-500 text-sm mb-4">Belajar tarian tradisional dan modern untuk melatih koordinasi tubuh</p>
+        <div class="flex gap-2 flex-wrap"><span class="bg-purple-50 text-purple-600 text-xs font-semibold px-3 py-1 rounded-full">Kelas 1-3</span> <span class="bg-purple-50 text-purple-600 text-xs font-semibold px-3 py-1 rounded-full">Ekspresif</span>
+        </div><button onclick="openGallery('menari-123')" class="mt-4 w-full bg-purple-50 hover:bg-purple-100 text-purple-600 font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2"> <i data-lucide="image" class="w-4 h-4"></i> Lihat Galeri </button>
+       </div>
+      </div>
+     </div><!-- Kelas 4-6 -->
+     <div id="panel-kelas456" class="hidden grid sm:grid-cols-2 lg:grid-cols-2 gap-8">
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-48 bg-gradient-to-br from-orange-200 via-orange-100 to-amber-100 flex items-center justify-center relative"><span class="text-7xl">🖌️</span>
+        <div class="absolute top-4 right-4 bg-white/80 rounded-full px-3 py-1 text-xs font-bold text-orange-600">
+         Seni Rupa
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-bold text-xl text-gray-800 mb-2">Menggambar</h3>
+        <p class="text-gray-500 text-sm mb-4">Teknik menggambar lanjutan untuk mengembangkan bakat seni visual</p>
+        <div class="flex gap-2 flex-wrap"><span class="bg-orange-50 text-orange-600 text-xs font-semibold px-3 py-1 rounded-full">Kelas 4-6</span> <span class="bg-orange-50 text-orange-600 text-xs font-semibold px-3 py-1 rounded-full">Lanjutan</span>
+        </div><button onclick="openGallery('menggambar-456')" class="mt-4 w-full bg-orange-50 hover:bg-orange-100 text-orange-600 font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2"> <i data-lucide="image" class="w-4 h-4"></i> Lihat Galeri </button>
+       </div>
+      </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-48 bg-gradient-to-br from-fuchsia-200 via-fuchsia-100 to-pink-100 flex items-center justify-center relative"><span class="text-7xl">🩰</span>
+        <div class="absolute top-4 right-4 bg-white/80 rounded-full px-3 py-1 text-xs font-bold text-fuchsia-600">
+         Seni Tari
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-bold text-xl text-gray-800 mb-2">Menari</h3>
+        <p class="text-gray-500 text-sm mb-4">Koreografi dan tarian tradisional tingkat lanjut</p>
+        <div class="flex gap-2 flex-wrap"><span class="bg-fuchsia-50 text-fuchsia-600 text-xs font-semibold px-3 py-1 rounded-full">Kelas 4-6</span> <span class="bg-fuchsia-50 text-fuchsia-600 text-xs font-semibold px-3 py-1 rounded-full">Ekspresif</span>
+        </div><button onclick="openGallery('menari-456')" class="mt-4 w-full bg-fuchsia-50 hover:bg-fuchsia-100 text-fuchsia-600 font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2"> <i data-lucide="image" class="w-4 h-4"></i> Lihat Galeri </button>
+       </div>
+      </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-48 bg-gradient-to-br from-teal-200 via-teal-100 to-cyan-100 flex items-center justify-center relative"><span class="text-7xl">🪘</span>
+        <div class="absolute top-4 right-4 bg-white/80 rounded-full px-3 py-1 text-xs font-bold text-teal-600">
+         Musik
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-bold text-xl text-gray-800 mb-2">Banjari</h3>
+        <p class="text-gray-500 text-sm mb-4">Seni musik rebana dan sholawat yang menyejukkan hati</p>
+        <div class="flex gap-2 flex-wrap"><span class="bg-teal-50 text-teal-600 text-xs font-semibold px-3 py-1 rounded-full">Kelas 4-6</span> <span class="bg-teal-50 text-teal-600 text-xs font-semibold px-3 py-1 rounded-full">Religi</span>
+        </div><button onclick="openGallery('banjari')" class="mt-4 w-full bg-teal-50 hover:bg-teal-100 text-teal-600 font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2"> <i data-lucide="image" class="w-4 h-4"></i> Lihat Galeri </button>
+       </div>
+      </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-48 bg-gradient-to-br from-indigo-200 via-indigo-100 to-blue-100 flex items-center justify-center relative"><span class="text-7xl">🎭</span>
+        <div class="absolute top-4 right-4 bg-white/80 rounded-full px-3 py-1 text-xs font-bold text-indigo-600">
+         Teater
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-bold text-xl text-gray-800 mb-2">Pantomim</h3>
+        <p class="text-gray-500 text-sm mb-4">Seni ekspresi tanpa kata yang melatih bahasa tubuh dan imajinasi</p>
+        <div class="flex gap-2 flex-wrap"><span class="bg-indigo-50 text-indigo-600 text-xs font-semibold px-3 py-1 rounded-full">Kelas 4-6</span> <span class="bg-indigo-50 text-indigo-600 text-xs font-semibold px-3 py-1 rounded-full">Kreatif</span>
+        </div><button onclick="openGallery('pantomim')" class="mt-4 w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2"> <i data-lucide="image" class="w-4 h-4"></i> Lihat Galeri </button>
+       </div>
+        </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-48 bg-gradient-to-br from-indigo-200 via-indigo-100 to-blue-100 flex items-center justify-center relative"><span class="text-7xl"><img src="WhatsApp Image 2026-04-24 at 08.33.54 (1).jpeg" width="150" height="150"></span>
+        <div class="absolute top-4 right-4 bg-white/80 rounded-full px-3 py-1 text-xs font-bold text-indigo-600">
+         Teater
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-bold text-xl text-gray-800 mb-2">Kabaddi</h3>
+        <p class="text-gray-500 text-sm mb-4">olahraga untuk melatih kelincahan dan kecepatan</p>
+        <div class="flex gap-2 flex-wrap"><span class="bg-indigo-50 text-indigo-600 text-xs font-semibold px-3 py-1 rounded-full">Kelas 4-6</span> <span class="bg-indigo-50 text-indigo-600 text-xs font-semibold px-3 py-1 rounded-full">Kreatif</span>
+        </div><button onclick="openGallery('pantomim')" class="mt-4 w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 font-semibold py-2.5 rounded-xl transition flex items-center justify-center gap-2"> <i data-lucide="image" class="w-4 h-4"></i> Lihat Galeri </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Prestasi -->
+   <section id="prestasi" class="section-amber py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12"><span class="inline-block bg-amber-500 text-white text-xs font-bold px-4 py-1.5 rounded-full mb-4 uppercase tracking-wider">Prestasi</span>
+      <h2 class="font-fredoka text-3xl sm:text-4xl text-gray-800 mb-2">🏆 Prestasi Membanggakan</h2>
+      <p class="text-gray-500">Pencapaian siswa-siswi SDN Kebonagung 1 dalam bidang ekstrakurikuler</p>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-44 bg-gradient-to-br from-yellow-200 to-amber-100 flex items-center justify-center"><span class="text-6xl trophy-shine"><img src="j pramuka.jpeg" alt="" srcset=""></span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-gray-800 mb-1">Juara 2 Lomba Pramuka</h3>
+        <p class="text-gray-400 text-sm mb-3">Tingkat Kecamatan 2024</p><span class="bg-amber-50 text-amber-700 text-xs font-semibold px-3 py-1 rounded-full">Pramuka</span>
+       </div>
+      </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-44 bg-gradient-to-br from-rose-200 to-pink-100 flex items-center justify-center"><span class="text-6xl trophy-shine"><img src="j1.jpeg" alt="" srcset=""></span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-gray-800 mb-1"></h3>
+        <p class="text-gray-400 text-sm mb-3"></p><span class="bg-rose-50 text-rose-700 text-xs font-semibold px-3 py-1 rounded-full"></span>
+       </div>
+      </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-44 bg-gradient-to-br from-blue-200 to-indigo-100 flex items-center justify-center"><span class="text-6xl trophy-shine"><img src="j2.jpeg" alt="" srcset=""></span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-gray-800 mb-1"></h3>
+        <p class="text-gray-400 text-sm mb-3"></p><span class="bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1 rounded-full"></span>
+       </div>
+      </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-44 bg-gradient-to-br from-teal-200 to-emerald-100 flex items-center justify-center"><span class="text-6xl trophy-shine"><img src="j3.jpeg" alt="" srcset=""></span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-gray-800 mb-1"></h3>
+        <p class="text-gray-400 text-sm mb-3"></p><span class="bg-teal-50 text-teal-700 text-xs font-semibold px-3 py-1 rounded-full"></span>
+       </div>
+      </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-44 bg-gradient-to-br from-violet-200 to-purple-100 flex items-center justify-center"><span class="text-6xl trophy-shine"><img src="j4.jpeg" alt="" srcset=""></span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-gray-800 mb-1"></h3>
+        <p class="text-gray-400 text-sm mb-3"></p><span class="bg-violet-50 text-violet-700 text-xs font-semibold px-3 py-1 rounded-full"></span>
+       </div>
+      </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-44 bg-gradient-to-br from-green-200 to-lime-100 flex items-center justify-center"><span class="text-6xl trophy-shine"><img src="j5.jpeg" alt="" srcset=""></span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-gray-800 mb-1"></h3>
+        <p class="text-gray-400 text-sm mb-3">Tingkat Kabupaten 2023</p><span class="bg-green-50 text-green-700 text-xs font-semibold px-3 py-1 rounded-full"></span>
+       </div>
+             </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-44 bg-gradient-to-br from-green-200 to-lime-100 flex items-center justify-center"><span class="text-6xl trophy-shine"><img src="j6.jpeg" alt="" srcset=""></span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-gray-800 mb-1"></h3>
+        <p class="text-gray-400 text-sm mb-3">T</p><span class="bg-green-50 text-green-700 text-xs font-semibold px-3 py-1 rounded-full"></span>
+       </div>
+             </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-44 bg-gradient-to-br from-green-200 to-lime-100 flex items-center justify-center"><span class="text-6xl trophy-shine"><img src="j7.jpeg" width="200" height="200"></span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-gray-800 mb-1"></h3>
+        <p class="text-gray-400 text-sm mb-3"></p><span class="bg-green-50 text-green-700 text-xs font-semibold px-3 py-1 rounded-full"></span>
+       </div>
+             </div>
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg card-hover">
+       <div class="h-44 bg-gradient-to-br from-green-200 to-lime-100 flex items-center justify-center"><span class="text-6xl trophy-shine"><img src="j8.jpeg" alt="" srcset=""></span>
+       </div>
+       <div class="p-5">
+        <h3 class="font-bold text-gray-800 mb-1"></h3>
+        <p class="text-gray-400 text-sm mb-3">Tingkat Kabupaten 2023</p><span class="bg-green-50 text-green-700 text-xs font-semibold px-3 py-1 rounded-full"></span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-gray-900 text-white py-12 px-4">
+    <div class="max-w-6xl mx-auto text-center">
+     <div class="flex items-center justify-center gap-3 mb-4"><span class="text-2xl">🏫</span> <span class="font-fredoka text-xl">SDN Kebonagung 1</span>
+     </div>
+     <p class="text-gray-400 text-sm mb-6">Membentuk generasi berkarakter, kreatif, dan berprestasi</p>
+     <div class="border-t border-gray-800 pt-6">
+      <p class="text-gray-500 text-xs">© 2024 SDN Kebonagung 1. Semua hak cipta dilindungi.</p>
+     </div>
+    </div>
+   </footer>
+  </div><!-- Gallery Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)"><button onclick="closeLightbox(event)" class="absolute top-4 right-4 text-white bg-white/20 rounded-full p-2 hover:bg-white/40 transition z-50"> <i data-lucide="x" class="w-6 h-6"></i> </button>
+   <div class="bg-white rounded-3xl max-w-3xl w-full mx-4 max-h-[85%] overflow-auto" onclick="event.stopPropagation()">
+    <div class="p-6">
+     <h3 id="gallery-title" class="font-fredoka text-2xl text-gray-800 mb-4"></h3>
+     <div id="gallery-content" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+    </div>
+   </div>
+  </div>
+  <script>
+  // Gallery data with emoji placeholders
+  const galleries = {
+    'menggambar-123': {
+      title: '🎨 Galeri Menggambar - Kelas 1-3',
+      items: [
+        { emoji: '🖍️', label: 'Mewarnai Bersama' },
+        { emoji: '🌈', label: 'Gambar Pelangi' },
+        { emoji: '🏠', label: 'Menggambar Rumah' },
+        { emoji: '🌸', label: 'Gambar Bunga' },
+        { emoji: '🦋', label: 'Gambar Hewan' },
+        { emoji: '🎪', label: 'Pameran Karya' }
+      ]
+    },
+    'menari-123': {
+      title: '💃 Galeri Menari - Kelas 1-3',
+      items: [
+        { emoji: '💃', label: 'Latihan Tari' },
+        { emoji: '👯', label: 'Tari Kelompok' },
+        { emoji: '🎵', label: 'Gerakan Dasar' },
+        { emoji: '🌺', label: 'Tari Tradisional' },
+        { emoji: '🎪', label: 'Pentas Seni' },
+        { emoji: '🏅', label: 'Lomba Tari' }
+      ]
+    },
+    'menggambar-456': {
+      title: '🖌️ Galeri Menggambar - Kelas 4-6',
+      items: [
+        { emoji: '🎨', label: 'Lukisan Cat Air' },
+        { emoji: '✏️', label: 'Sketsa Wajah' },
+        { emoji: '🖼️', label: 'Pameran Karya' },
+        { emoji: '🏞️', label: 'Gambar Pemandangan' },
+        { emoji: '📐', label: 'Gambar Teknik' },
+        { emoji: '🎭', label: 'Seni Kolase' }
+      ]
+    },
+    'menari-456': {
+      title: '🩰 Galeri Menari - Kelas 4-6',
+      items: [
+        { emoji: '🩰', label: 'Tari Klasik' },
+        { emoji: '🎶', label: 'Koreografi Baru' },
+        { emoji: '👗', label: 'Kostum Tari' },
+        { emoji: '🎭', label: 'Pentas Budaya' },
+        { emoji: '🏆', label: 'Lomba Tingkat' },
+        { emoji: '📸', label: 'Dokumentasi' }
+      ]
+    },
+    'banjari': {
+      title: '🪘 Galeri Banjari',
+      items: [
+        { emoji: '🪘', label: 'Latihan Rebana' },
+        { emoji: '🎤', label: 'Sholawat Bersama' },
+        { emoji: '🎵', label: 'Penampilan' },
+        { emoji: '🕌', label: 'Peringatan Maulid' },
+        { emoji: '🏆', label: 'Festival Banjari' },
+        { emoji: '📸', label: 'Dokumentasi' }
+      ]
+    },
+    'pantomim': {
+      title: '🎭 Galeri Pantomim',
+      items: [
+        { emoji: '🎭', label: 'Latihan Ekspresi' },
+        { emoji: '🤡', label: 'Gerakan Lucu' },
+        { emoji: '🪞', label: 'Mirror Exercise' },
+        { emoji: '🎪', label: 'Pentas Pantomim' },
+        { emoji: '🏆', label: 'Lomba FLS2N' },
+        { emoji: '📸', label: 'Behind The Scene' }
+      ]
+    }
+  };
+
+  function openGallery(id) {
+    const gallery = galleries[id];
+    if (!gallery) return;
+    document.getElementById('gallery-title').textContent = gallery.title;
+    const content = document.getElementById('gallery-content');
+    content.innerHTML = gallery.items.map((item, i) => `
+      <div class="rounded-2xl bg-gradient-to-br from-gray-100 to-gray-50 aspect-square flex flex-col items-center justify-center gap-2 gallery-img fade-in stagger-${i+1}">
+        <span class="text-5xl">${item.emoji}</span>
+        <span class="text-xs font-semibold text-gray-500 text-center px-2">${item.label}</span>
+      </div>
+    `).join('');
+    document.getElementById('lightbox').classList.add('active');
+  }
+
+  function closeLightbox(e) {
+    if (e) e.stopPropagation();
+    document.getElementById('lightbox').classList.remove('active');
+  }
+
+  function showTab(tab) {
+    document.getElementById('panel-kelas123').classList.toggle('hidden', tab !== 'kelas123');
+    document.getElementById('panel-kelas456').classList.toggle('hidden', tab !== 'kelas456');
+    document.getElementById('tab-kelas123').className = tab === 'kelas123'
+      ? 'tab-btn px-6 py-3 rounded-full font-bold text-sm transition-all bg-blue-600 text-white shadow-lg'
+      : 'tab-btn px-6 py-3 rounded-full font-bold text-sm transition-all bg-white text-gray-600 hover:bg-blue-50';
+    document.getElementById('tab-kelas456').className = tab === 'kelas456'
+      ? 'tab-btn px-6 py-3 rounded-full font-bold text-sm transition-all bg-blue-600 text-white shadow-lg'
+      : 'tab-btn px-6 py-3 rounded-full font-bold text-sm transition-all bg-white text-gray-600 hover:bg-blue-50';
+  }
+
+  // Navbar scroll effect
+  const appWrapper = document.getElementById('app-wrapper');
+  appWrapper.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (appWrapper.scrollTop > 50) {
+      navbar.style.background = 'rgba(30, 58, 95, 0.95)';
+      navbar.style.backdropFilter = 'blur(10px)';
+      navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+    } else {
+      navbar.style.background = 'transparent';
+      navbar.style.backdropFilter = 'none';
+      navbar.style.boxShadow = 'none';
+    }
+  });
+
+  // Mobile menu
+  document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+  });
+  document.querySelectorAll('.mob-link').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    });
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Element SDK
+  const defaultConfig = {
+    school_name: 'SDN Kebonagung 1',
+    hero_subtitle: 'Program Ekstrakurikuler',
+    background_color: '#1e3a5f',
+    surface_color: '#ffffff',
+    text_color: '#1f2937',
+    primary_action_color: '#2563eb',
+    secondary_action_color: '#059669',
+    font_family: 'Nunito',
+    font_size: 16
+  };
+
+  function applyConfig(config) {
+    const c = { ...defaultConfig, ...config };
+    document.getElementById('hero-title').textContent = c.school_name;
+    document.getElementById('nav-title').textContent = c.school_name;
+    document.getElementById('hero-subtitle').textContent = c.hero_subtitle;
+
+    // Colors
+    document.querySelectorAll('.hero-bg').forEach(el => {
+      el.style.background = `linear-gradient(135deg, ${c.background_color} 0%, ${c.secondary_action_color} 100%)`;
+    });
+    document.querySelectorAll('.bg-white').forEach(el => {
+      el.style.backgroundColor = c.surface_color;
+    });
+    document.querySelectorAll('h2, h3, .font-bold').forEach(el => {
+      if (!el.closest('nav') && !el.closest('footer') && !el.closest('.lightbox')) {
+        el.style.color = c.text_color;
+      }
+    });
+
+    // Font
+    const fontStack = `${c.font_family}, Nunito, sans-serif`;
+    document.body.style.fontFamily = fontStack;
+    document.querySelectorAll('.font-fredoka').forEach(el => {
+      el.style.fontFamily = `${c.font_family}, Fredoka One, cursive`;
+    });
+
+    // Font size
+    const base = c.font_size;
+    document.querySelectorAll('p:not(.text-xs)').forEach(el => { el.style.fontSize = `${base}px`; });
+  }
+
+  if (window.elementSdk) {
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => { applyConfig(config); },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+          { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['school_name', config.school_name || defaultConfig.school_name],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle]
+      ])
+    });
+  }
+
+  lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ef78d61b42e9de3',t:'MTc3NjcyMzc5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

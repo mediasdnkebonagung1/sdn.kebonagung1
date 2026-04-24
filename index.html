@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDN Kebonagung 1 Sukodono</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .marquee { animation: marquee 20s linear infinite; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeInUp { animation: fadeInUp 0.6s ease-out forwards; }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: hsl(253, 94%, 52%);
+      transition: width 0.3s;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+body{
+  background-image: url(gambar1.png);
+  background-position: center;
+  background-repeat: repeat;
+  background-size: cover;
+}
+    .glass { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+    .section-title { position: relative; display: inline-block; }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #1e40af, #06b6d4);
+      border-radius: 2px;
+    }
+    html, body { height: 100%; margin: 0; }
+    .main-wrapper { min-height: 100%; width: 100%; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-gray-50">
+  <div class="main-wrapper overflow-auto">
+   <!-- Running Text -->
+   <div class="gradient-bg text-white py-2 overflow-hidden">
+    <div class="marquee whitespace-nowrap text-sm font-medium" id="runningText">
+     🎓 Selamat datang di Website Resmi SDN Kebonagung 1 Sukodono | 📚 Pendaftaran Peserta Didik Baru Telah Dibuka! | 🏆 Selamat kepada siswa-siswi yang berprestasi | 🌿 Sekolah Adiwiyata Berwawasan Lingkungan | ✨ Terwujudnya Generasi Berkarakter, Berprestasi, dan Berwawasan Lingkungan
+    </div>
+   </div><!-- Header -->
+   <header class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="flex items-center justify-between py-4">
+      <div class="flex items-center gap-4">
+       <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center text-white font-bold text-xl shadow-lg">
+        <img src="arskasa.png" alt="" srcset="">
+       </div>
+       <div>
+        <h1 class="text-xl font-bold text-blue-800" id="schoolName">SDN Kebonagung 1 Sukodono</h1>
+        <p class="text-sm text-gray-600">Kecamatan Sukodono, Kabupaten Sidoarjo</p>
+       </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6">
+       <a href="#beranda" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Beranda</a> <a href="index5.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">ASN</a> <a href="#profil" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Profil</a> <a href="#guru" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Guru &amp; Staf</a> <a href="#berita" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Berita</a> <a href="#galeri" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Galeri</a> <a href="index7.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">ekstrakurikuler</a> <a href="index8.html" class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-5 py-2 rounded-full font-medium hover:shadow-lg transition-all">PROGRAM KERJA</a>
+      </nav><button id="mobileMenuBtn" class="md:hidden text-gray-700 text-2xl">☰</button>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t px-4 py-4">
+     <div class="flex flex-col gap-3">
+      <a href="#beranda" class="text-gray-700 hover:text-blue-600 font-medium py-2">Beranda</a> <a href="#profil" class="text-gray-700 hover:text-blue-600 font-medium py-2">Profil</a> <a href="#guru" class="text-gray-700 hover:text-blue-600 font-medium py-2">Guru &amp; Staf</a> <a href="#berita" class="text-gray-700 hover:text-blue-600 font-medium py-2">Berita</a> <a href="#galeri" class="text-gray-700 hover:text-blue-600 font-medium py-2">Galeri</a> <a href="index7.html" class="text-gray-700 hover:text-blue-600 font-medium py-2">ekstrakurikuler</a> <a href="#ppdb" class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-5 py-2 rounded-full font-medium text-center">PPDB</a>
+     </div>
+    </div>
+   </header><!-- Hero Section -->
+   <section id="beranda" class="gradient-bg text-white py-20 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+     <div class="absolute top-10 left-10 w-40 h-40 rounded-full bg-white"></div>
+     <div class="absolute bottom-10 right-10 w-60 h-60 rounded-full bg-white"></div>
+     <div class="absolute top-1/2 left-1/3 w-32 h-32 rounded-full bg-white"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 relative z-10">
+     <div class="text-center animate-fadeInUp">
+      <div class="inline-block glass px-6 py-2 rounded-full mb-6">
+       <span class="text-yellow-300">🏫</span> Sekolah Adiwiyata Berwawasan Lingkungan
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">Selamat Datang di<br><span class="text-yellow-300">SDN Kebonagung 1 Sukodono</span></h2>
+      <p class="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">"Terwujudnya Generasi yang Berkarakter, Berprestasi dan Berwawasan Lingkungan"</p>
+      <div class="flex flex-wrap justify-center gap-4">
+       <a href="#profil" class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-yellow-300 hover:text-blue-800 transition-all shadow-lg"> Profil Sekolah </a> <a href="#ppdb" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition-all"> Daftar PPDB </a>
+      </div>
+     </div><!-- Stats -->
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
+      <div class="glass rounded-2xl p-6 text-center">
+       <div class="text-4xl font-bold text-yellow-300">
+        21
+       </div>
+       <div class="text-blue-100 mt-2">
+        Guru &amp; Staf
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center">
+       <div class="text-4xl font-bold text-yellow-300">
+        12
+       </div>
+       <div class="text-blue-100 mt-2">
+        Rombel
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center">
+       <div class="text-4xl font-bold text-yellow-300">
+        320+
+       </div>
+       <div class="text-blue-100 mt-2">
+        Siswa Aktif
+       </div>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center">
+       <div class="text-4xl font-bold text-yellow-300">
+        A
+       </div>
+       <div class="text-blue-100 mt-2">
+        Akreditasi
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Profil Section -->
+   <section id="profil" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="text-center mb-16">
+      <h3 class="text-3xl font-bold text-blue-800 section-title">Profil Sekolah</h3>
+     </div>
+     <div class="grid md:grid-cols-2 gap-12 items-center">
+      <!-- Kepala Sekolah -->
+      <div class="card-hover bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-8 text-center">
+       <div class="w-40 h-40 mx-auto rounded-full gradient-bg flex items-center justify-center text-white text-6xl mb-6 shadow-xl">
+        <img src="bu mei.jpeg" alt="" srcset="">
+       </div>
+       <h4 class="text-2xl font-bold text-blue-800">Mei Ernawati, S.Pd., M.Pd</h4>
+       <p class="text-cyan-600 font-medium mt-2">Kepala Sekolah</p>
+       <p class="text-gray-600 mt-4 italic">"Bersama kita wujudkan generasi yang berkarakter, berprestasi, dan peduli lingkungan"</p>
+      </div><!-- Visi Misi -->
+      <div class="space-y-6">
+       <div class="card-hover bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-6 text-white">
+        <div class="flex items-center gap-3 mb-4">
+         <span class="text-3xl">🎯</span>
+         <h4 class="text-xl font-bold">VISI</h4>
+        </div>
+        <p class="text-blue-100 leading-relaxed">Terwujudnya generasi yang berkarakter, berprestasi dan berwawasan lingkungan</p>
+       </div>
+       <div class="card-hover bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-2xl p-6 text-white">
+        <div class="flex items-center gap-3 mb-4">
+         <span class="text-3xl">🚀</span>
+         <h4 class="text-xl font-bold">MISI</h4>
+        </div>
+        <ul class="text-cyan-100 space-y-3">
+         <li class="flex items-start gap-2"><span class="text-yellow-300">✓</span> Mengaktualisasikan ajaran agama dengan konsekuen</li>
+         <li class="flex items-start gap-2"><span class="text-yellow-300">✓</span> Mewujudkan pembelajaran berkualitas dan menyenangkan</li>
+         <li class="flex items-start gap-2"><span class="text-yellow-300">✓</span> Mewujudkan sekolah adiwiyata yang berkearifan lokal</li>
+         <li class="flex items-start gap-2"><span class="text-yellow-300">✓</span> Mewujudkan siswa berprestasi akademik dan non akademik</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Guru & Staf Section -->
+   <section id="guru" class="py-20 bg-gradient-to-br from-blue-50 to-cyan-50">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="text-center mb-16">
+      <h3 class="text-3xl font-bold text-blue-800 section-title">Guru &amp; Tenaga Kependidikan</h3>
+      <p class="text-gray-600 mt-6">Tim pendidik profesional yang berkomitmen untuk pendidikan berkualitas</p>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <!-- Kepala Sekolah -->
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-yellow-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu mei.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Mei Ernawati, S.Pd., M.Pd</h5>
+       <p class="text-yellow-600 text-xs mt-1 font-medium">Kepala Sekolah</p>
+      </div><!-- Guru Kelas -->
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-blue-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu ratna.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Ratna Dewi Ramayanti., S.Pd</h5>
+       <p class="text-blue-600 text-xs mt-1 font-medium">Guru Kelas 1A</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-blue-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu lilik.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Sumarlik, S.Pd</h5>
+       <p class="text-blue-600 text-xs mt-1 font-medium">Guru Kelas 1B</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-blue-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu hena.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Hena Dia Ayu Amaliyah., S.Pd</h5>
+       <p class="text-blue-600 text-xs mt-1 font-medium">Guru Kelas 2A</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-blue-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu eny.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Eny Suprihatin, S.Pd</h5>
+       <p class="text-blue-600 text-xs mt-1 font-medium">Guru Kelas 2B</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-blue-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="pk arifin.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Arifin Rahmad, S.Pd</h5>
+       <p class="text-blue-600 text-xs mt-1 font-medium">Guru Kelas 3A</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-blue-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu ulil.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Ulil Nur Qomariyah., S.Pd</h5>
+       <p class="text-blue-600 text-xs mt-1 font-medium">Guru Kelas 3B</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-blue-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu ika.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Ika Aristianti, S.Pd</h5>
+       <p class="text-blue-600 text-xs mt-1 font-medium">Guru Kelas 4A</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-blue-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="pk qirom.png" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">M. Masy'aril Kirom., S.Pd</h5>
+       <p class="text-blue-600 text-xs mt-1 font-medium">Guru Kelas 4B</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-blue-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu dian.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Diana Eka Dea Prihastiwi., S.Pd</h5>
+       <p class="text-blue-600 text-xs mt-1 font-medium">Guru Kelas 5A</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-blue-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu eka.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Eko Fatmawati, S.Pd</h5>
+       <p class="text-blue-600 text-xs mt-1 font-medium">Guru Kelas 5B</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-blue-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="pk handoyo.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Muhammad Handoyo, S.Pd., M.Pd</h5>
+       <p class="text-blue-600 text-xs mt-1 font-medium">Guru Kelas 6A</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-blue-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu devi.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Felina Devi Cacilia, S.Pd</h5>
+       <p class="text-blue-600 text-xs mt-1 font-medium">Guru Kelas 6B</p>
+      </div><!-- Guru Mapel -->
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-green-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="pk mamad.png" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Moch. Choirul Mahdi, S.Pd.I</h5>
+       <p class="text-green-600 text-xs mt-1 font-medium">Guru PAI Kelas 1-3</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-green-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu wilda.png" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Nafi'a Wilda Zarkasi, S.Pd</h5>
+       <p class="text-green-600 text-xs mt-1 font-medium">Guru PAI Kelas 4-6</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-orange-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="pk yogy.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Yogi Dwi Hariyanto, S.Pd</h5>
+       <p class="text-orange-600 text-xs mt-1 font-medium">Guru PJOK Kelas 4-6</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-orange-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu richa.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Richa Putri Agustina, S.Pd</h5>
+       <p class="text-orange-600 text-xs mt-1 font-medium">Guru PJOK Kelas 1-3</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-purple-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu iin.png" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Iin Indrawati, S.Pd</h5>
+       <p class="text-purple-600 text-xs mt-1 font-medium">Guru TIK Kelas 1-6</p>
+      </div><!-- Staf -->
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-gray-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="bu zul.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Romzul Wahtonik, S.E.</h5>
+       <p class="text-gray-600 text-xs mt-1 font-medium">Administrasi Sekolah</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-gray-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="pk arif.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Samsul Arif</h5>
+       <p class="text-gray-600 text-xs mt-1 font-medium">Petugas Kebersihan</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl p-6 text-center shadow-lg border-t-4 border-gray-400">
+       <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center text-white text-3xl mb-4">
+        <img src="pk yadi.jpeg" alt="" srcset="">
+       </div>
+       <h5 class="font-bold text-gray-800 text-sm">Yadi Mustofa</h5>
+       <p class="text-gray-600 text-xs mt-1 font-medium">Penjaga Keamanan</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Berita Section -->
+   <section id="berita" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="text-center mb-16">
+      <h3 class="text-3xl font-bold text-blue-800 section-title">Berita &amp; Kegiatan Terbaru</h3>
+      <p class="text-gray-600 mt-6">Informasi terkini seputar kegiatan sekolah</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8">
+      <article class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+       <div class="h-48 bg-gradient-to-br from-blue-400 to-cyan-500 flex items-center justify-center text-6xl">
+        <img src="harjasda pt.jpeg" alt="" srcset="">
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 text-sm text-blue-600 mb-3">
+         <span>📅</span> 31 Januari 2026
+        </div>
+        <h4 class="font-bold text-gray-800 text-lg mb-3">Peringatan hari jadi kabupaten Sidoarjo</h4>
+        <p class="text-gray-600 text-sm">Sidoarjo, 31 Januari 2026 — Suasana penuh semangat dan keceriaan tampak di halaman SDN Kebonagung 1 Sukodono pada Sabtu pagi. Seluruh warga sekolah, mulai dari siswa, guru, hingga orang tua, berkumpul untuk memperingati Hari Jadi Kabupaten Sidoarjo ke-167 yang mengusung tema "Inklusif Berkelanjutan, Sidoarjo Tangguh."</p><a href="index2.html" class="inline-block mt-4 text-blue-600 font-medium hover:text-blue-800">Baca selengkapnya →</a>
+      <article class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+       <div class="h-48 bg-gradient-to-br from-blue-400 to-cyan-500 flex items-center justify-center text-6xl">
+        <img src="tarawih.jpeg" alt="" srcset="">
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 text-sm text-blue-600 mb-3">
+         <span>📅</span> 13 Maret 2026
+        </div>
+        <h4 class="font-bold text-gray-800 text-lg mb-3">Penutupan pesantren ramadhan</h4>
+        <p class="text-gray-600 text-sm">Sidoarjo, 13 Maret 2026 — Kegiatan Pesantren Ramadhan yang diselenggarakan oleh SDN Kebonagung 1 terlaksana dengan lancar dan sukses. 
+          "</p><a href="index6.html" class="inline-block mt-4 text-blue-600 font-medium hover:text-blue-800">Baca selengkapnya →</a>
+       </div>
+      </article>
+     </div>
+      </article>
+      <article class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+       <div class="h-48 bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center text-6xl">
+        <img src="istigosah.jpeg" alt="" srcset="">
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 text-sm text-green-600 mb-3">
+         <span>📅</span> 12 februari 2026
+        </div>
+        <h4 class="font-bold text-gray-800 text-lg mb-3">Program Adiwiyata Mandiri</h4>
+        <p class="text-gray-600 text-sm">Kegiatan Giat Bersih yang dilaksanakan pada Kamis, 12 Februari 2026 ini merupakan wujud nyata komitmen sekolah dalam menjaga kebersihan dan kerapihan lingkungan pendidikan. Musholah sebagai tempat ibadah yang sakral memerlukan perhatian khusus agar selalu terjaga dalam kondisi yang optimal.</p><a href="index3.html" class="inline-block mt-4 text-green-600 font-medium hover:text-green-800">Baca selengkapnya →</a>
+       </div>
+      </article>
+      <article class="card-hover bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+       <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center text-6xl">
+        <img src="awal.jpeg" alt="" srcset="">
+       </div>
+       <div class="p-6">
+        <div class="flex items-center gap-2 text-sm text-purple-600 mb-3">
+         <span>📅</span> 25 Februari 2026
+        </div>
+        <h4 class="font-bold text-gray-800 text-lg mb-3">Pembukaan pesantren ramadhan</h4>
+        <p class="text-gray-600 text-sm">Kegiatan pembukaan Pesantren Ramadhan diawali dengan membaca istigosah bersama. Seluruh siswa, guru, dan tamu undangan dengan khusyuk membacakan doa-doa dan dzikir sebagai bentuk permohonan keberkahan kepada Allah SWT agar kegiatan Pesantren Ramadhan berjalan dengan lancar dan penuh manfaat.</p><a href="index4.html" class="inline-block mt-4 text-purple-600 font-medium hover:text-purple-800">Baca selengkapnya →</a>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section><!-- Galeri Section -->
+   <section id="galeri" class="py-20 bg-gradient-to-br from-blue-50 to-cyan-50">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="text-center mb-16">
+      <h3 class="text-3xl font-bold text-blue-800 section-title">Galeri Kegiatan</h3>
+      <p class="text-gray-600 mt-6">Dokumentasi berbagai kegiatan sekolah</p>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="card-hover rounded-2xl overflow-hidden shadow-lg aspect-square bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-5xl cursor-pointer hover:scale-105 transition-transform">
+       📚 <a href="https://sites.google.com/view/galeri-kegiatan-sekolah/home" 
+       <div class="absolute inset-0 bg-black/0 hover:bg-black/30 transition-all flex items-center justify-center opacity-0 hover:opacity-100">
+        <span class="text-white text-sm font-medium">Pembukaan pesantren remadhan</span>
+       </div>
+      </div>
+      
+      <div class="card-hover rounded-2xl overflow-hidden shadow-lg aspect-square bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center text-5xl cursor-pointer hover:scale-105 transition-transform">
+       🌱
+      </div>
+      <div class="card-hover rounded-2xl overflow-hidden shadow-lg aspect-square bg-gradient-to-br from-yellow-500 to-orange-500 flex items-center justify-center text-5xl cursor-pointer hover:scale-105 transition-transform">
+       🎨
+      </div>
+      <div class="card-hover rounded-2xl overflow-hidden shadow-lg aspect-square bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-5xl cursor-pointer hover:scale-105 transition-transform">
+       🎭
+      </div>
+      <div class="card-hover rounded-2xl overflow-hidden shadow-lg aspect-square bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center text-5xl cursor-pointer hover:scale-105 transition-transform">
+       ⚽
+      </div>
+      <div class="card-hover rounded-2xl overflow-hidden shadow-lg aspect-square bg-gradient-to-br from-indigo-500 to-blue-500 flex items-center justify-center text-5xl cursor-pointer hover:scale-105 transition-transform">
+       🏅
+      </div>
+      <div class="card-hover rounded-2xl overflow-hidden shadow-lg aspect-square bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center text-5xl cursor-pointer hover:scale-105 transition-transform">
+       🎤
+      </div>
+      <div class="card-hover rounded-2xl overflow-hidden shadow-lg aspect-square bg-gradient-to-br from-amber-500 to-yellow-500 flex items-center justify-center text-5xl cursor-pointer hover:scale-105 transition-transform">
+       🎓
+      </div>
+     </div>
+    </div>
+   </section><!-- Alumni Section -->
+   <section id="alumni" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="text-center mb-16">
+      <h3 class="text-3xl font-bold text-blue-800 section-title">Daftar Alumni</h3>
+      <p class="text-gray-600 mt-6">Para alumni SDN Kebonagung 1 Sukodono yang telah sukses</p>
+     </div><!-- Form Daftar Alumni -->
+     <div class="max-w-2xl mx-auto mb-16">
+      <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-8 shadow-lg">
+       <h4 class="text-xl font-bold text-blue-800 mb-6 text-center">📝 Daftarkan Diri Sebagai Alumni</h4>
+       <form id="alumniForm" class="space-y-4">
+        <div>
+         <label class="block text-gray-700 font-medium mb-2">Nama Lengkap *</label> <input type="text" id="alumniName" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="Masukkan nama lengkap">
+        </div>
+        <div>
+         <label class="block text-gray-700 font-medium mb-2">Tahun Lulus *</label> <input type="text" id="alumniYear" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="Contoh: 2020">
+        </div>
+        <div>
+         <label class="block text-gray-700 font-medium mb-2">Pekerjaan/Status Saat Ini</label> <input type="text" id="alumniJob" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="Contoh: Mahasiswa / Guru / Wiraswasta">
+        </div>
+        <div>
+         <label class="block text-gray-700 font-medium mb-2">Pesan/Kesan untuk Sekolah</label> <textarea id="alumniMessage" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all" placeholder="Tulis pesan atau kesan Anda..."></textarea>
+        </div><button type="submit" id="submitAlumniBtn" class="w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white py-3 rounded-xl font-semibold hover:shadow-lg transition-all flex items-center justify-center gap-2"> <span>Daftar Sebagai Alumni</span> <span id="submitSpinner" class="hidden">⏳</span> </button>
+       </form>
+       <div id="alumniFormMessage" class="hidden mt-4 p-4 rounded-xl text-center"></div>
+      </div>
+     </div><!-- Daftar Alumni -->
+     <div id="alumniList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="text-center text-gray-500 col-span-full py-8">
+       <span class="text-4xl">👥</span>
+       <p class="mt-4">Belum ada alumni yang terdaftar. Jadilah yang pertama!</p>
+      </div>
+     </div>
+     <div id="alumniLimitWarning" class="hidden mt-6 p-4 bg-yellow-100 border border-yellow-400 rounded-xl text-yellow-800 text-center">
+      ⚠️ Batas maksimum 999 alumni telah tercapai. Hubungi admin untuk informasi lebih lanjut.
+     </div>
+    </div>
+   </section><!-- PPDB Section -->
+   <section id="ppdb" class="py-20 gradient-bg text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+     <div class="absolute top-20 right-20 w-40 h-40 rounded-full bg-white"></div>
+     <div class="absolute bottom-20 left-20 w-60 h-60 rounded-full bg-white"></div>
+    </div>
+    <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+     <div class="inline-block glass px-6 py-2 rounded-full mb-6">
+      <span class="text-yellow-300">🎓</span> Penerimaan Peserta Didik Baru
+     </div>
+     <h3 class="text-4xl font-bold mb-6">PPDB 2026/2027</h3>
+     <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">Bergabunglah bersama kami untuk mewujudkan generasi yang berkarakter, berprestasi, dan berwawasan lingkungan</p>
+     <div class="grid md:grid-cols-3 gap-6 mb-12">
+      <div class="glass rounded-2xl p-6">
+       <div class="text-4xl mb-4">
+        📅
+       </div>
+       <h4 class="font-bold text-lg mb-2">Jadwal Pendaftaran</h4>
+       <p class="text-blue-100">Pendaftaran belum dibuka</p>
+      </div>
+      <div class="glass rounded-2xl p-6">
+       <div class="text-4xl mb-4">
+        📋
+       </div>
+       <h4 class="font-bold text-lg mb-2">Persyaratan</h4>
+       <p class="text-blue-100">Usia min. 6 tahun, Fotokopi KK &amp; Akta</p>
+      </div>
+      <div class="glass rounded-2xl p-6">
+       <div class="text-4xl mb-4">
+        📍
+       </div>
+       <h4 class="font-bold text-lg mb-2">Lokasi</h4>
+       <p class="text-blue-100">Kantor SDN Kebonagung 1</p>
+      </div>
+     </div>
+     <div class="flex flex-wrap justify-center gap-4">
+      <a href="#" class="bg-white text-blue-600 px-8 py-4 rounded-full font-bold hover:bg-yellow-300 hover:text-blue-800 transition-all shadow-lg text-lg"> 📝 Daftar Online PPDB </a> <a href="#" class="border-2 border-white text-white px-8 py-4 rounded-full font-bold hover:bg-white hover:text-blue-600 transition-all text-lg"> 📥 Download Formulir </a>
+     </div>
+    </div>
+   </section><!-- Sosial Media & Kontak -->
+   <section class="py-16 bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="grid md:grid-cols-3 gap-12">
+      <!-- Info Sekolah -->
+      <div>
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center text-white font-bold">
+         <img src="arskasa.png" alt="" srcset="">
+        </div>
+        <div>
+         <h4 class="font-bold">SDN Kebonagung 1</h4>
+         <p class="text-gray-400 text-sm">Sukodono</p>
+        </div>
+       </div>
+       <p class="text-gray-400 leading-relaxed">Mewujudkan generasi yang berkarakter, berprestasi, dan berwawasan lingkungan melalui pendidikan berkualitas.</p>
+      </div><!-- Kontak -->
+      <div>
+       <h4 class="font-bold text-lg mb-6">Kontak Kami</h4>
+       <ul class="space-y-4 text-gray-400">
+        <li class="flex items-start gap-3"><span>📍</span> <span>Jl. Kebonagung, Kec. Sukodono, Kab. Sidoarjo, Jawa Timur</span></li>
+        <li class="flex items-center gap-3"><span>📞</span> <span>(031) 8832577</span></li>
+        <li class="flex items-center gap-3"><span>📧</span> <span>sdnkebonagung1@gmail.com</span></li>
+       </ul>
+      </div><!-- Sosial Media -->
+      <div>
+       <h4 class="font-bold text-lg mb-6">Ikuti Kami</h4>
+       <div class="flex gap-4">
+        <a href="https://youtube.com/@sdnkebonagungjaya?si=KkZz7oI8-LP7Ebsh" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center text-xl hover:bg-red-500 transition-colors"> ▶️ </a> <a href="https://www.instagram.com/sdnkebonagung1jaya?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-600 to-pink-500 flex items-center justify-center text-xl hover:opacity-90 transition-opacity"> 📷 </a> <a href="https://www.tiktok.com/@sdnkebonagung1jaya?_r=1&_t=ZS-944HJ0DeOn6" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-xl hover:bg-blue-500 transition-colors"> 📘 </a> <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-green-600 flex items-center justify-center text-xl hover:bg-green-500 transition-colors"> 💬 </a>
+       </div>
+       <p class="text-gray-400 mt-6 text-sm">Ikuti media sosial kami untuk informasi terbaru seputar kegiatan sekolah.</p>
+      </div>
+     </div>
+     <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+      <p>© 2025 SDN Kebonagung 1 Sukodono. All rights reserved.</p>
+     </div>
+    </div>
+   </section>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      school_name: 'SDN Kebonagung 1 Sukodono',
+      running_text: '🎓 Selamat datang di Website Resmi SDN Kebonagung 1 Sukodono | 📚 Pendaftaran Peserta Didik Baru Telah Dibuka! | 🏆 Selamat kepada siswa-siswi yang berprestasi | 🌿 Sekolah Adiwiyata Berwawasan Lingkungan | ✨ Terwujudnya Generasi Berkarakter, Berprestasi, dan Berwawasan Lingkungan',
+      primary_color: '#1e40af',
+      secondary_color: '#06b6d4',
+      accent_color: '#fbbf24',
+      text_color: '#1f2937',
+      background_color: '#f9fafb'
+    };
+
+    let currentAlumniData = [];
+    let isSubmitting = false;
+
+    // Data Handler for Alumni
+    const dataHandler = {
+      onDataChanged(data) {
+        currentAlumniData = data.filter(item => item.type === 'alumni');
+        renderAlumniList(currentAlumniData);
+        
+        // Check limit
+        if (currentAlumniData.length >= 999) {
+          document.getElementById('alumniLimitWarning').classList.remove('hidden');
+        } else {
+          document.getElementById('alumniLimitWarning').classList.add('hidden');
+        }
+      }
+    };
+
+    // Render Alumni List
+    function renderAlumniList(alumni) {
+      const container = document.getElementById('alumniList');
+      
+      if (alumni.length === 0) {
+        container.innerHTML = `
+          <div class="text-center text-gray-500 col-span-full py-8">
+            <span class="text-4xl">👥</span>
+            <p class="mt-4">Belum ada alumni yang terdaftar. Jadilah yang pertama!</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Sort by graduation year descending
+      const sortedAlumni = [...alumni].sort((a, b) => (b.graduation_year || '').localeCompare(a.graduation_year || ''));
+      
+      container.innerHTML = sortedAlumni.map(item => `
+        <div class="card-hover bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 shadow-lg" data-id="${item.__backendId}">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white text-2xl">
+              👤
+            </div>
+            <div>
+              <h5 class="font-bold text-gray-800">${escapeHtml(item.name || '')}</h5>
+              <p class="text-blue-600 text-sm font-medium">Lulus ${escapeHtml(item.graduation_year || '-')}</p>
+            </div>
+          </div>
+          ${item.current_job ? `<p class="text-gray-600 text-sm mb-2"><span class="font-medium">💼</span> ${escapeHtml(item.current_job)}</p>` : ''}
+          ${item.message ? `<p class="text-gray-500 text-sm italic">"${escapeHtml(item.message)}"</p>` : ''}
+        </div>
+      `).join('');
+    }
+
+    // Escape HTML to prevent XSS
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Show form message
+    function showFormMessage(message, isError = false) {
+      const msgEl = document.getElementById('alumniFormMessage');
+      msgEl.textContent = message;
+      msgEl.className = `mt-4 p-4 rounded-xl text-center ${isError ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}`;
+      msgEl.classList.remove('hidden');
+      
+      setTimeout(() => {
+        msgEl.classList.add('hidden');
+      }, 5000);
+    }
+
+    // Initialize SDKs
+    async function initializeApp() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            document.getElementById('schoolName').textContent = config.school_name || defaultConfig.school_name;
+            document.getElementById('runningText').textContent = config.running_text || defaultConfig.running_text;
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.primary_color || defaultConfig.primary_color,
+                set: (value) => window.elementSdk.setConfig({ primary_color: value })
+              },
+              {
+                get: () => config.secondary_color || defaultConfig.secondary_color,
+                set: (value) => window.elementSdk.setConfig({ secondary_color: value })
+              },
+              {
+                get: () => config.accent_color || defaultConfig.accent_color,
+                set: (value) => window.elementSdk.setConfig({ accent_color: value })
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['school_name', config.school_name || defaultConfig.school_name],
+            ['running_text', config.running_text || defaultConfig.running_text]
+          ])
+        });
+      }
+
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize data SDK');
+        }
+      }
+
+      // Mobile menu toggle
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+
+      // Alumni form submission
+      document.getElementById('alumniForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        if (isSubmitting) return;
+        
+        // Check limit
+        if (currentAlumniData.length >= 999) {
+          showFormMessage('Maaf, batas maksimum pendaftaran alumni telah tercapai.', true);
+          return;
+        }
+
+        const name = document.getElementById('alumniName').value.trim();
+        const year = document.getElementById('alumniYear').value.trim();
+        const job = document.getElementById('alumniJob').value.trim();
+        const message = document.getElementById('alumniMessage').value.trim();
+
+        if (!name || !year) {
+          showFormMessage('Nama dan tahun lulus wajib diisi!', true);
+          return;
+        }
+
+        // Show loading state
+        isSubmitting = true;
+        const btn = document.getElementById('submitAlumniBtn');
+        const spinner = document.getElementById('submitSpinner');
+        btn.disabled = true;
+        spinner.classList.remove('hidden');
+
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create({
+            type: 'alumni',
+            name: name,
+            graduation_year: year,
+            current_job: job,
+            message: message,
+            created_at: new Date().toISOString()
+          });
+
+          if (result.isOk) {
+            showFormMessage('Terima kasih! Data Anda telah berhasil disimpan sebagai alumni.');
+            document.getElementById('alumniForm').reset();
+          } else {
+            showFormMessage('Terjadi kesalahan. Silakan coba lagi.', true);
+          }
+        } else {
+          showFormMessage('Sistem sedang tidak tersedia. Silakan coba lagi nanti.', true);
+        }
+
+        // Reset loading state
+        isSubmitting = false;
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+      });
+
+      // Smooth scroll for navigation
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('mobileMenu').classList.add('hidden');
+          }
+        });
+      });
+    }
+
+    // Start the app
+    initializeApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d04cb8cd2d03aa1',t:'MTc3MTQ5Mzk0Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
